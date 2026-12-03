@@ -1,6 +1,12 @@
 using TMPro;
+using Unity.Hierarchy;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+//set up start button first
+//then set up environment
+//then set up player movement
+//Rigidbody = component in Unity that allows us to use physics for objects
+
 
 public class GameController : MonoBehaviour
 {
@@ -9,7 +15,11 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
 
-    // Add member variables to store references to all of the UI text.
+    //Add member variables to store references to all of the UI text.
+    //Use TMP_Text (TMP_Pro)
+    TMP_Text _startGame;
+    TMP_Text _gameOver;
+    TMP_Text _maxTime;
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -35,10 +45,11 @@ public class GameController : MonoBehaviour
             
             // Update the game timer text.
 
-            if (_timeRemaining <= 0)
-            {
-                EndGame();
-            }
+            //if (_timeRemaining <= 0)
+            //{
+            //    _maxTime.text = "Time left = " + _timeRemaining;
+            //    EndGame();
+            //}
         }
     }
 
@@ -50,8 +61,8 @@ public class GameController : MonoBehaviour
         
         SetGameEnabled(true);
 
-        _timeRemaining = _maxTimeSeconds;
-        
+        //_timeRemaining = _maxTimeSeconds;
+        //_maxTime.text = "Time left = " + _maxTimeSeconds;
         // Update the game timer text.
     }
 
@@ -69,6 +80,8 @@ public class GameController : MonoBehaviour
         _gameOverUI.SetActive(true);
 
         // Update the final score text in the game over UI.
+        //Text_Total = "Final Score: " + ; 
+        //int _textTotal = _commonPoints + _uncommonPoints + _rarePoints;
     }
 
     // ------------------------------------------------------------------------
@@ -82,21 +95,31 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem ()
+    public void CollectItem ()//Rarity rarityCollect)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-        
+        //switch (rarityCollect) {
+        //    case Rarity.common: _commonPoints += 1; break;
+        //    case Rarity.uncommon: _uncommonPoints += 1; break;
+        //    case Rarity.rare: _rarePoints += 1; break;
+        //}
 
         UpdatePointsText();
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem ()
+    public void RemoveItem ()//Rarity rarityRemove)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
-        
+        //switch (rarityRemove)
+        //{
+        //    case Rarity.common: _commonPoints -= 1; break;
+        //    case Rarity.uncommon: _uncommonPoints -= 1; break;
+        //    case Rarity.rare: _rarePoints -= 1; break;
+        //}
+
         UpdatePointsText();
     }
 
