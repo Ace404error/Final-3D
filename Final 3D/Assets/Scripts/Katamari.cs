@@ -22,7 +22,8 @@ public class Katamari : MonoBehaviour
     // There's probably a member variable you need to declare in a built-in
     //      Unity method that runs once, before Update starts...
     void Start() {
-        
+        //create ref var for list
+
     }
 
 
@@ -47,6 +48,7 @@ public class Katamari : MonoBehaviour
 
             // Add the new Collectable to our list of hit objects.
             _katamariCollection.Add(_collectable);
+            Debug.Log("Collection: " + _katamariCollection.Count);
 
             // Tell the Collectable that we want to collect it.
             //Call collect method
@@ -73,16 +75,19 @@ public class Katamari : MonoBehaviour
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
-        if (collision.gameObject.tag.Equals("Obstacle"))
+        if (collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
+            //check if list is empty
+            //arrays = .Length
+            //lists = .Count
         {
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
             // AFTER changing its size, call SetSpherePosition() to fix its position.
-            //_sphereTransform.localScale -= new Vector3(_radiusGrowAmount, 
-            //_radiusGrowAmount, _radiusGrowAmount);
+            _sphereTransform.localScale -= new Vector3(_radiusGrowAmount, 
+            _radiusGrowAmount, _radiusGrowAmount);
 
             // Grab a RANDOM member of our katamari collection.
-            //Random.Range(_katamariCollection.Length);
-            //_katamariCollection[];
+            Random.Range(0, _katamariCollection.Count);
+            
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
             // Then, DROP that Collectable.
 
