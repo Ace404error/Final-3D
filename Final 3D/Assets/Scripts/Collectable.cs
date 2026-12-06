@@ -27,12 +27,13 @@ public class Collectable : MonoBehaviour
     // You might want to add parameters to this method.
     public void Collect(Transform _katamariTransform)
     {
-        Debug.Log("collect" + gameObject.name);
+        Debug.Log("collect " + gameObject.name);//working
         // Set the new parent and position of the Collectable.
         // Disable all of this object's colliders.
         transform.SetParent(_katamariTransform);
         transform.position = _katamariTransform.position;
-        
+        Debug.Log("Object parent is: " + transform.parent);//working
+
         GetComponent<Collider>().enabled = false;
 
         // This line sets the rigidbody to kinematic so it'll stop using physics.
@@ -44,7 +45,7 @@ public class Collectable : MonoBehaviour
         if (GetComponent<Collider>().enabled == false) {
             //set item to katamari's position 
 
-            Debug.Log("Katamari collected item");
+            Debug.Log("Katamari collected item");//working
 
         }
     }

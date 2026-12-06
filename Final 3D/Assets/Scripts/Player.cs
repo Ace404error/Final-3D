@@ -85,8 +85,8 @@ public class Player : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Space) && _isGrounded == true)
         {
-            Debug.Log("space was pressed");
-            
+            //Debug.Log("space was pressed");//working
+
             //_playerRigidbody.isKinematic = false;
             //wasn't jumping bc physics were still affecting it
             _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
@@ -119,11 +119,11 @@ public class Player : MonoBehaviour
 
         if (_isGrounded == false)
         {
-            //Debug.Log("not on ground");
+            //Debug.Log("not on ground");//working
         }
         else if (_isGrounded == true)
         {
-            //Debug.Log("on ground");
+            //Debug.Log("on ground");//working
         }
 
         //if (transform.y < vertical) {

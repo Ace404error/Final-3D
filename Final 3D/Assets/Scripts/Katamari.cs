@@ -22,7 +22,7 @@ public class Katamari : MonoBehaviour
     // There's probably a member variable you need to declare in a built-in
     //      Unity method that runs once, before Update starts...
     void Start() {
-        //create ref var for list
+        //create ref var for list?
 
     }
 
@@ -32,7 +32,7 @@ public class Katamari : MonoBehaviour
     {
         // Find the Collectable Component on the object we collided with.
         Collectable _collectable = otherCollider.GetComponent<Collectable>();
-        Debug.Log("collision method" + gameObject.name);
+        //Debug.Log("collision method" + gameObject.name);
 
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
@@ -48,7 +48,7 @@ public class Katamari : MonoBehaviour
 
             // Add the new Collectable to our list of hit objects.
             _katamariCollection.Add(_collectable);
-            Debug.Log("Collection: " + _katamariCollection.Count);
+            Debug.Log("Collection: " + _katamariCollection.Count);//working
 
             // Tell the Collectable that we want to collect it.
             //Call collect method
@@ -72,7 +72,18 @@ public class Katamari : MonoBehaviour
 
     // ------------------------------------------------------------------------
     private void OnCollisionEnter(Collision collision)
+        //trouble with getting katamari to collide w/ obstacles
     {
+        //Debug.Log(_katamariCollider.gameObject.name);
+        //Collectable _collectable2 = _katamariCollider.GetComponent<Collectable>();
+        //didn't work bc this reffed the collectable game obj, which didn't
+        //exist in this code (returned null)
+        //if (_katamariCollection.Count > 0) { 
+            
+            //Debug.Log(_collectable2 == null);
+            
+      //  }
+        //Debug.Log("collided with " + gameObject.name);
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
         if (collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
@@ -80,21 +91,27 @@ public class Katamari : MonoBehaviour
             //arrays = .Length
             //lists = .Count
         {
+            Debug.Log("Collided with obstacle");
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
-            // AFTER changing its size, call SetSpherePosition() to fix its position.
-            _sphereTransform.localScale -= new Vector3(_radiusGrowAmount, 
+            _sphereTransform.localScale -= new Vector3(_radiusGrowAmount,
             _radiusGrowAmount, _radiusGrowAmount);
+            // AFTER changing its size, call SetSpherePosition() to fix its position.
+            SetSpherePosition();
 
             // Grab a RANDOM member of our katamari collection.
             Random.Range(0, _katamariCollection.Count);
-            
+
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
             // Then, DROP that Collectable.
-
-            //_katamariCollection.Drop(_collectable);
+            //Debug.Log(_collectable2 == null);
+            //Debug.Log("Sphere: " + _sphereTransform == null);
+            Collectable _collectable2 = _katamariCollection[0];//issue was: wasn't detecting _collectable2
+            //collectable was alr stored in list, so only had to directly ref list
+            _collectable2.Drop(_sphereTransform);
 
             // Finally, remove the entry from the _katamariCollection.
-            //_katamariCollection.Remove();
+            _katamariCollection.RemoveAt(0);
+            Debug.Log("Dropped item");
             _unequipAudioSource.Play();
         }
     }
