@@ -58,7 +58,15 @@ public class NPC : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a built-in Unity method to detect COLLISIONS.
-    // IF this NPC was previously captured in the Katamari,
-    //      then when it collides with something,
-    //      it should explode.
+    private void OnCollisionEnter(Collision collision)
+    {
+        // IF this NPC was previously captured in the Katamari,
+        //      then when it collides with something,
+        //      it should explode.
+        if (_wasCaptured)
+        {
+            //play _explosionVFX;
+        }
+    }
+    
 }

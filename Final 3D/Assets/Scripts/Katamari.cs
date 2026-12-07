@@ -102,11 +102,13 @@ public class Katamari : MonoBehaviour
             Random.Range(0, _katamariCollection.Count);
 
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
+
             // Then, DROP that Collectable.
             //Debug.Log(_collectable2 == null);
             //Debug.Log("Sphere: " + _sphereTransform == null);
             Collectable _collectable2 = _katamariCollection[0];//issue was: wasn't detecting _collectable2
             //collectable was alr stored in list, so only had to directly ref list
+            
             _collectable2.Drop(_sphereTransform);
 
             // Finally, remove the entry from the _katamariCollection.

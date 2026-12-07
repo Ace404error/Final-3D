@@ -8,9 +8,10 @@ public class Collectable : MonoBehaviour
 {
     // Add a member varible to represent each collectable's rarity. Make sure
     //      it can be tuned from the Inspector.
-    [SerializeField] private Rarity common;
-    [SerializeField] private Rarity uncommon;
-    [SerializeField] private Rarity rare;
+    public Rarity _rarity;
+    //[SerializeField] private Rarity common;
+    //[SerializeField] private Rarity uncommon;
+    //[SerializeField] private Rarity rare;
 
 
     public Collider[] _colliders;
@@ -20,7 +21,8 @@ public class Collectable : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Start()
     {
-        _gameController = FindFirstObjectByType<GameController>();
+        //_gameController = FindFirstObjectByType<GameController>();
+        _gameController = FindAnyObjectByType<GameController>();
     }
 
     // ------------------------------------------------------------------------
@@ -32,7 +34,7 @@ public class Collectable : MonoBehaviour
         // Disable all of this object's colliders.
         transform.SetParent(_katamariTransform);
         transform.position = _katamariTransform.position;
-        Debug.Log("Object parent is: " + transform.parent);//working
+        //Debug.Log("Object parent is: " + transform.parent);//working
 
         GetComponent<Collider>().enabled = false;
 
@@ -42,9 +44,11 @@ public class Collectable : MonoBehaviour
         //make sure the rigidbody(and other variables) are always hooked up to unity in the inspector 
 
         // Tell the GameController that we collected this item.
+        
+
         if (GetComponent<Collider>().enabled == false) {
             //set item to katamari's position 
-
+            _gameController.CollectItem(_rarity);
             Debug.Log("Katamari collected item");//working
 
         }
@@ -56,8 +60,9 @@ public class Collectable : MonoBehaviour
     {
         // Reset this object's parent so it's no longer attached to the Katamari,
         //  and give it a new position ABOVE the Katamari sphere.
-        transform.DetachChildren();//might not work, this detaches the children of the
+        //transform.DetachChildren();//might not work, this detaches the children of the
         //collectable class, not the katamari
+        transform.parent = null;
         transform.position += (_katamariTransform.position*2);//check height
 
         // Enable all of this object's colliders.
@@ -69,8 +74,16 @@ public class Collectable : MonoBehaviour
 
         // Add a force to the rigidbody to make it fly upwards.
         _rigidbody.AddForce(Vector3.up);
+        //linear velocity
         // Tell the UI that we removed this item.
+        _gameController.UpdatePointsText();
+        if (GetComponent<Collider>().enabled == true)
+        {
+            //set item to katamari's position 
+            _gameController.RemoveItem(_rarity);
+            Debug.Log("Katamari dropped item");//working
 
-        
+        }
+
     }
 }
