@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.AI;
-
+//set a navmesh on obstacle component to make npcs go around buildings
+//if unity has red error when running it will not build to itch
+//use t:(script) to find every component a script is on
 public class NPC : MonoBehaviour
 {
     [SerializeField] private float _interactDistance = 5.0f;
@@ -26,6 +28,9 @@ public class NPC : MonoBehaviour
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
+            _navAgent.SetDestination(GetPositionAwayFromPlayer());
+            
+
             // If used properly, this will make the NPC run away from the player.
         }
 
@@ -65,7 +70,7 @@ public class NPC : MonoBehaviour
         //      it should explode.
         if (_wasCaptured)
         {
-            //play _explosionVFX;
+            _explosionVFX.SetActive(true);
         }
     }
     

@@ -47,7 +47,7 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
         UpdatePointsText();
-        _totalPoints = (_commonPoints + (_uncommonPoints * 2) + (_rarePoints * 3));
+        //_totalPoints = (_commonPoints + (_uncommonPoints * 2) + (_rarePoints * 3));
         //_timeDisplay.text = _strTime;
     }
 
@@ -106,6 +106,7 @@ public class GameController : MonoBehaviour
         _gameOverUI.SetActive(true);
 
         // Update the final score text in the game over UI.
+        _totalPoints = (_commonPoints + (_uncommonPoints * 2) + (_rarePoints * 3));
         _total.text = "Final Score: " + _totalPoints;
         // total points, calculated as their #
         // of common items + (# of uncommon items) * 2 + (number of rare items * 3).
@@ -155,19 +156,20 @@ public class GameController : MonoBehaviour
     public void UpdatePointsText()
     {
         // Update your points text.
-        //_finalCommon.text = _commonPoints.ToString();
+        _finalCommon.text = "Common: " + _commonPoints;
         //Debug.Log("Common Points = " + _finalCommon.text);
-        //_finalUncommon.text = _uncommonPoints.ToString();
+        _finalUncommon.text = "Uncommon: " + _uncommonPoints.ToString();
         //Debug.Log("Uncommon Points = " + _finalCommon.text);
-        //_finalRare.text = _rarePoints.ToString();
+        _finalRare.text = "Rare: " + _rarePoints.ToString();
         //Debug.Log("Rare Points = " + _finalCommon.text);
         //_total.text = _totalPoints.ToString();
         //Debug.Log("Total Points = " + _finalCommon.text);
-        _ptsCommon.SetText("Common: " + _commonPoints.ToString());
+        _ptsCommon.text = "Common: " + _commonPoints.ToString();
         Debug.Log("Common Points = " + _ptsCommon.text);
         _ptsUncommon.SetText("Uncommon: " + _uncommonPoints.ToString());
         Debug.Log("Uncommon Points = " + _ptsUncommon.text);
         _ptsRare.SetText("Rare: " + _rarePoints.ToString());
+        
         Debug.Log("Rare Points = " + _ptsRare.text);
         _total.text = _totalPoints.ToString();
         Debug.Log("Total Points = " + _total.text);

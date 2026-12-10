@@ -21,8 +21,8 @@ public class Collectable : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Start()
     {
-        //_gameController = FindFirstObjectByType<GameController>();
-        _gameController = FindAnyObjectByType<GameController>();
+        _gameController = FindFirstObjectByType<GameController>();
+        //_gameController = FindAnyObjectByType<GameController>();
     }
 
     // ------------------------------------------------------------------------

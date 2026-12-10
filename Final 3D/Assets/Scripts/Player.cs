@@ -71,9 +71,10 @@ public class Player : MonoBehaviour
             transform.Translate(new Vector3(0, 0, vertical));
             _walking = true;
         }
-        else if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
         {
             transform.Translate(new Vector3(horizontal, 0, 0));
+            //_playerRigidbody.AddForce(new Vector3(horizontal, 0, 0));
             //_jumping = false;
             _walking = true;
         }
@@ -83,9 +84,9 @@ public class Player : MonoBehaviour
         }
 
 
-        if (Input.GetKey(KeyCode.Space) && _isGrounded == true)
+        if (Input.GetKeyDown(KeyCode.Space) && _isGrounded == true)
         {
-            //Debug.Log("space was pressed");//working
+            Debug.Log("space was pressed");//working
 
             //_playerRigidbody.isKinematic = false;
             //wasn't jumping bc physics were still affecting it

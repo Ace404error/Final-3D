@@ -11,6 +11,8 @@ public class Katamari : MonoBehaviour
     [SerializeField] private float _radiusGrowAmount = 1.0f;
     [SerializeField] private Collider _katamariCollider;
     [SerializeField] private Transform _sphereTransform;
+    public NPC _npc;
+    public Collectable _collectable;
 
 
     // Add a member variable to represent a LIST of all of the Collectable 
@@ -23,6 +25,8 @@ public class Katamari : MonoBehaviour
     //      Unity method that runs once, before Update starts...
     void Start() {
         //create ref var for list?
+        //ref var for npc class?
+        
 
     }
 
@@ -51,18 +55,22 @@ public class Katamari : MonoBehaviour
             Debug.Log("Collection: " + _katamariCollection.Count);//working
 
             // Tell the Collectable that we want to collect it.
+
             //Call collect method
             _collectable.Collect(_sphereTransform);
             //methods can be called with periods too**
 
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
-            if (_collectable.GetComponent<NPC>() != null) {
-                var NPC = new NPC(); //unity doc: Compiler Error CS0120, had to create reference var
-                //to use class (? why does this apply here and not anywhere else?)
-                NPC.PickUp();
+        if (_collectable.GetComponent<NPC>() != null && gameObject.tag.Equals("NPC")) {
+            //var NPC = new NPC(); //unity doc: Compiler Error CS0120, had to create reference var
+            //to use class (? why does this apply here and not anywhere else?)
+            _collectable.Collect(_sphereTransform);
+            _npc.PickUp();
+            Debug.Log("collected gecko"); //+ gameObject.name);
+            //wasn't picking up bc isTrigger wasn't checked
 
-            }
+        }
 
 
             _equipAudioSource.Play();
