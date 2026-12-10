@@ -1,12 +1,10 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-1. Tell me about a technical problem you encountered while building your final and how you solved it. MAKE SURE you describe your SOLUTION, not just your problem, with technically accurate terms, and cite something specific in your code (like a specific class name or method name). Give details about your PERSONAL thought process and your steps for problem-solving. Be thorough; you will probably need to write 1-2 paragraphs.
-     
-     I had a multitude of issues with the jump and animation functions of the Katamari. 
+1. I had a multitude of issues with the jump and animation functions of the Katamari. 
 
 ### Milestone 2
-TODO.
+1. One of the issues I encountered while building my Milestone 2 build was getting the NPCs to run away from the player. At first, when I tried using the SetDestination method, the NPC wouldn't run away, and the Katamari's sphere would instead avoid the NPC. This led me to check in the Inspector and ensure that everything was hooked up properly. I figured out that I didn't have the NPC component attatched to the NPC at first. When my code still worked the same as before, I tried checking the isTrigger, first for the Katamari, then for the NPC. When I did this, the NPC finally started running away from the player, and the shpere's physics stopped acting strangely. However, I wasn't able to collect the NPCs. For this, I hooked up the collectable component to the NPCs, so that the Unity would recognize that the NPCs should be able to be collected. 
 
 ## Playtesting Reports
 ### Milestone 1
@@ -18,10 +16,10 @@ TODO.
 
 ### Milestone 2
 #### Report 1
-TODO.
+This is exceptionally polished! There are only some minor bugs I encountered while playing. When too big, sometimes the Katamari's physics would act strangely when near the Geckos. Also, when the game ends, the Katamari would also start spinning around when it's not supposed to move.
 
 #### Report 2
-TODO.
+These are very minor, as they are not a requirement of the rubric, but I noticed that before the game starts, the environment is tilted a bit, and when the game ends, the Katamari's physics act weird. Other than that, this is pretty good!
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
